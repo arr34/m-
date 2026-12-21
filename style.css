@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #e8f0f5; color: #23384a; }
+header, footer { text-align: center; padding: 18px; }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); }
+header p { margin: 10px 0 0; }
+.scene { position: relative; height: 65vh; min-height: 340px; overflow: hidden; background: linear-gradient(#79bde9, #e1f3fc 63%, #8ab875 63%); isolation: isolate; }
+.sun { position: absolute; top: 8%; right: 12%; width: 65px; height: 65px; border-radius: 50%; background: #ffe29a; }
+.cloud { position: absolute; width: 100px; height: 25px; border-radius: 40px; background: white; opacity: .8; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; width: 40px; height: 40px; bottom: 5px; left: 15px; }
+.cloud::after { left: 48px; width: 48px; height: 48px; }
+.cloud-one { top: 16%; left: 12%; }.cloud-two { top: 25%; left: 55%; }
+.city { position: absolute; bottom: 37%; left: 0; width: 100%; height: 45%; display: flex; align-items: flex-end; justify-content: space-around; z-index: 1; }
+.city i { width: 11%; height: 75%; background: repeating-linear-gradient(90deg, transparent 0 12px, #647f93 12px 19px, transparent 19px 27px), repeating-linear-gradient(0deg,#a8bcc9 0 14px,#dce8ee 14px 23px); border: 5px solid #a8bcc9; }
+.city i:nth-child(2n) { height: 48%; }.city i:nth-child(3n) { height: 95%; }
+.road { position: absolute; bottom: 5%; height: 32%; width: 100%; background: #46515b; border-block: 6px solid #d5d8d8; z-index: 2; }
+.road::after { content: ''; position: absolute; top: 50%; width: 100%; height: 4px; background: repeating-linear-gradient(90deg,#f9e9a6 0 40px,transparent 40px 75px); }
+.car { --car-width: 150px; position: absolute; width: var(--car-width); height: 76px; bottom: 10%; left: 0; z-index: 3; animation-name: drive; animation-duration: 8s; animation-iteration-count: 1; animation-timing-function: ease-in-out; animation-fill-mode: forwards; animation-direction: normal; }
+.roof { position: absolute; left: 32px; top: 0; width: 87px; height: 35px; border-radius: 28px 30px 0 0; background: #b92f37; display: flex; gap: 5px; padding: 7px 10px 0; }
+.window { flex: 1; background: #c4e6f4; border-radius: 12px 12px 0 0; }
+.body { position: absolute; top: 28px; width: 100%; height: 34px; background: #e34b50; border-radius: 12px 24px 8px 8px; border-bottom: 5px solid #a52b32; }
+.door { position: absolute; left: 49%; height: 26px; border-left: 2px solid #b92f37; }.door::after { content: ''; position: absolute; width: 10px; height: 3px; background: #73252a; left: 6px; top: 5px; }
+.headlight,.tail { position: absolute; top: 8px; width: 12px; height: 10px; border-radius: 3px; background: #fff3ad; right: 2px; }.tail { left: 2px; background: #ff9a65; }
+.wheel { position: absolute; bottom: 0; width: 30px; height: 30px; border: 6px solid #252b30; border-radius: 50%; background: conic-gradient(#aab7bf 0 45deg,#687780 45deg 90deg,#aab7bf 90deg 135deg,#687780 135deg 180deg,#aab7bf 180deg 225deg,#687780 225deg 270deg,#aab7bf 270deg 315deg,#687780 315deg); animation: spin 0.8s linear 10 forwards; }
+.rear { left: 17px; }.front { right: 17px; }
+/* Семь ключевых кадров: смена полосы, наклон, изменение масштаба и остановка. */
+@keyframes drive {
+  0% { left: calc(-1 * var(--car-width)); transform: translateY(0) rotate(0deg) scale(1); }
+  15% { left: calc((100% - var(--car-width) - 12px) * .08); transform: translateY(0) rotate(0deg) scale(1); }
+  32% { left: calc((100% - var(--car-width) - 12px) * .24); transform: translateY(-18px) rotate(-5deg) scale(.96); }
+  48% { left: calc((100% - var(--car-width) - 12px) * .40); transform: translateY(-35px) rotate(0deg) scale(.92); }
+  65% { left: calc((100% - var(--car-width) - 12px) * .55); transform: translateY(-12px) rotate(5deg) scale(.97); }
+  82% { left: calc((100% - var(--car-width) - 12px) * .68); transform: translateY(0) rotate(0deg) scale(1); }
+  100% { left: calc(100% - var(--car-width) - 12px); transform: translateY(0) rotate(0deg) scale(1); }
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+footer a { display: inline-block; padding: 12px 20px; border-radius: 8px; background: #23384a; color: white; text-decoration: none; }
